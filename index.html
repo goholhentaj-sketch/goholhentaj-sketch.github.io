@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a2e49">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AGI App">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="/agi-app-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/agi-app-icon-180.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>AGI App</title>
+  <link rel="stylesheet" href="/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fleet.css">
+  <link rel="stylesheet" href="/ios.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <main id="app" class="app-shell">
+    <section id="login-view" class="login-layout">
+      <div class="login-copy">
+        <div class="brand-mark"><img class="brand-logo" src="/agi-app-logo.png" alt=""> AGI App</div>
+        <p class="eyebrow">EUROPEAN STEEL LOGISTICS</p>
+        <h1>Steel in motion.<br><em>Across Europe.</em></h1>
+        <p class="intro">Centrum operacyjne Accurate Group: handel wyrobami stalowymi, kontrahenci, transport, dokumentacja, magazyny i kontrola jakości.</p>
+        <div class="signal-row"><span class="signal-pulse"></span> aplikacja <strong>lokalna</strong></div>
+      </div>
+      <form id="login-form" class="login-card" autocomplete="off">
+        <div class="card-top"><span>AGI APP / LOGOWANIE</span><img class="card-logo" src="/agi-app-icon.png" alt=""></div>
+        <h2>Dostęp operatora</h2>
+        <p id="login-guidance" class="muted">Aplikacja zapisuje dane lokalnie na tym urządzeniu.</p>
+        <label for="username">Identyfikator operatora</label>
+        <input id="username" name="username" type="text" placeholder="identyfikator operatora" autocomplete="username" spellcheck="false" required>
+        <label for="password">Hasło</label>
+        <input id="password" name="password" type="password" placeholder="hasło (min. 8 znaków)" autocomplete="current-password" minlength="8" required>
+        <button type="submit" class="primary-button"><span id="login-submit-label">Zaloguj się </span><span>&rarr;</span></button>
+        <p id="login-error" class="error-message" role="alert"></p>
+        <div class="login-foot"><span><i class="tiny-dot"></i> tryb lokalny · bez serwera</span><span>AGI APP / 1.0</span></div>
+      </form>
+    </section>
+
+    <section id="dashboard-view" class="dashboard-layout hidden">
+      <header class="topbar">
+        <div class="brand-mark"><img class="brand-logo" src="/agi-app-logo.png" alt=""> AGI App</div>
+        <div class="top-status"><span class="signal-pulse"></span> system operacyjny <strong id="network-status">aktywny</strong></div>
+        <div class="operator"><span class="operator-avatar">A</span><span><small>zalogowany operator</small><b id="operator-name">Aleksander Głuszkowski</b></span><button id="logout-button" class="icon-button" type="button" title="Wyloguj" aria-label="Wyloguj">&#8599;</button></div>
+      </header>
+      <div class="dashboard-body">
+        <aside class="sidebar">
+          <div class="side-label">OPERACJE</div>
+          <button class="nav-item active" type="button" data-view="overview"><span class="nav-icon">&#9632;</span> Panel główny <span class="nav-count">01</span></button>
+          <div class="side-label servers-label">OBSZARY OPERACYJNE</div>
+          <div id="server-nav"></div>
+          <div class="sidebar-footer"><div class="shield-symbol"><img class="shield-logo" src="/agi-app-icon.png" alt=""></div><div><b>Accurate Group</b><small>8 obszarów operacyjnych</small></div></div>
+        </aside>
+        <div class="content-area">
+          <div class="content-heading"><div><p class="eyebrow">ACCURATE GROUP / <span id="current-zone">OPERACJE</span></p><h1 id="page-title">Centrum operacyjne</h1><p class="heading-subtitle">Zarządzanie handlem stalą i obszarami operacyjnymi Accurate Group.</p></div><div class="heading-actions"><span class="last-sync">AKTUALIZACJA <b id="last-sync">--:--:--</b></span><button id="backup-export" class="outline-button" type="button">Eksport kopii</button><button id="backup-import" class="outline-button" type="button">Import kopii</button><input id="backup-file" class="hidden" type="file" accept="application/json,.json"><button id="refresh-button" class="outline-button" type="button">&#8635; Odśwież</button><p id="backup-status" class="backup-status" role="status" aria-live="polite"></p></div></div>
+          <div id="overview-panel">
+            <div class="metric-grid">
+              <article class="metric-card accent-green"><span class="metric-label">AKTYWNE OBSZARY</span><strong id="overview-active-areas">8</strong><span class="metric-trend">obszary operacyjne</span><div class="sparkline green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="metric-card"><span class="metric-label">REJESTR HANLOWY</span><strong id="overview-purchases">98 566</strong><span class="metric-trend neutral">transakcji w bazie</span><div class="server-cpu-label">OBEJMUJE <b>handel stalą</b></div></article>
+              <article class="metric-card accent-amber"><span class="metric-label">AKTYWNI KONTRAHENCI</span><strong id="overview-partners">18</strong><span class="metric-trend amber">klienci i dostawcy</span><div class="mini-system-circles"><div class="mini-system-circle"><strong>6</strong><small>GRUP</small></div><div class="mini-system-circle"><strong>3</strong><small>RANKINGI</small></div></div></article>
+            </div>
+            <div class="overview-grid"><article class="panel zone-panel"><div class="panel-heading"><div><span class="panel-kicker">LOGISTYKA I HANDEL</span><h2>Obszary operacyjne</h2></div><span class="panel-meta">8 aktywnych obszarów</span></div><div id="zone-list" class="zone-list"></div></article><article class="panel event-panel"><div class="panel-heading"><div><span class="panel-kicker">NA ŻYWO</span><h2>Ostatnie zdarzenia</h2></div><span class="live-chip"><i></i> LIVE</span></div><div id="event-list" class="event-list"></div></article></div>
+          </div>
+          <div id="server-panel" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+    <div id="document-preview-modal" class="document-preview-modal hidden" role="dialog" aria-modal="true" aria-labelledby="document-preview-title">
+      <div class="document-preview-shell">
+        <header class="document-preview-header">
+          <div><span class="panel-kicker">PODGLĄD DOKUMENTU</span><h2 id="document-preview-title">Dokument</h2></div>
+          <div class="document-preview-actions">
+            <button id="document-preview-download" type="button" class="outline-button">Pobierz HTML</button>
+            <button id="document-preview-print" type="button" class="outline-button">Drukuj / PDF</button>
+            <button id="document-preview-close" type="button" class="icon-button" aria-label="Zamknij podgląd">&#215;</button>
+          </div>
+        </header>
+        <iframe id="document-preview-frame" title="Podgląd wygenerowanego dokumentu"></iframe>
+      </div>
+    </div>
+  </main>
+  <script src="/leaflet.js" defer></script>
+  <script src="/offline-api.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

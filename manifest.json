@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "AGI App",
+  "short_name": "AGI App",
+  "description": "Lokalny panel operacyjny Accurate Group działający offline",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101d2c",
+  "theme_color": "#1a2e49",
+  "icons": [
+    {
+      "src": "/agi-app-icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

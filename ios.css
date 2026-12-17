@@ -1,0 +1,116 @@
+.backup-status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 620px) {
+  .login-layout {
+    padding: max(35px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(35px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  }
+
+  .topbar {
+    height: auto;
+    min-height: calc(76px + env(safe-area-inset-top));
+    padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+  }
+
+  .dashboard-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .sidebar {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sidebar > .side-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar > .nav-item,
+  #server-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 10px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar > .nav-item::-webkit-scrollbar,
+  #server-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar > .nav-item,
+  #server-nav > .nav-item {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 10px 12px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .sidebar > .nav-item.active {
+    padding-left: 12px;
+    border-bottom-color: var(--green-strong);
+  }
+
+  .sidebar .nav-icon {
+    font-size: 9px;
+  }
+
+  .sidebar .nav-count {
+    display: none;
+  }
+
+  .content-area {
+    width: 100%;
+    max-width: none;
+    padding: 22px max(16px, env(safe-area-inset-right)) max(25px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+
+  .content-heading h1 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .heading-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .backup-status {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+  }
+}
+
+@supports (height: 100dvh) {
+  body,
+  .app-shell,
+  .login-layout {
+    min-height: 100dvh;
+  }
+
+  @media (max-width: 620px) {
+    .dashboard-body { min-height: 0; }
+  }
+}

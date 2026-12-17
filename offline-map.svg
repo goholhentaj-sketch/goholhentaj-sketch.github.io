@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720">
+  <rect width="900" height="720" fill="#dbe8ed"/>
+  <path d="M92 0h808v720H82l32-30-23-28 15-35-27-27 21-40-18-29 34-32-14-36 28-29-12-43 29-34-4-37 34-22-9-35 33-27-3-39 40-20-4-35 45-25 16-42 38-9 13-27 40-4 18-21 25-2 12-24z" fill="#eaf0e2"/>
+  <path d="M166 414l29-21 43-2 25 16-5 23-26 13-40-4-24-11zM263 458l27-7 32 12 17 24-19 22-38-9-22-20zM365 426l26-17 33 4 25 18-10 21-31 6-32-12zM454 448l30-8 29 18-4 24-30 9-27-18zM543 427l24-12 22 17-11 20-29-3zM644 457l26-19 35 7 11 22-25 18-37-8z" fill="#eaf0e2"/>
+  <path d="M282 0v720M462 0v720M642 0v720M0 180h900M0 360h900M0 540h900" stroke="#c6d6dc" stroke-width="1" opacity=".8"/>
+  <g fill="#78909c" font-family="system-ui,sans-serif" font-size="18" opacity=".85">
+    <text x="390" y="214">EUROPA · WIDOK OFFLINE</text>
+    <text x="373" y="270" font-size="13">pozycje i trasy są symulowane</text>
+    <text x="90" y="685" font-size="12">Podkład orientacyjny — bez sieci</text>
+  </g>
+  <g fill="#8fa9b2" font-family="system-ui,sans-serif" font-size="14">
+    <text x="280" y="406">POLSKA</text>
+    <text x="476" y="390">UKRAINA</text>
+    <text x="185" y="327">NIEMCY</text>
+    <text x="618" y="487">RUMUNIA</text>
+    <text x="352" y="575">WŁOCHY</text>
+    <text x="176" y="242">SKANDYNAWIA</text>
+  </g>
+</svg>
